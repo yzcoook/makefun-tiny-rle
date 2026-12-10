@@ -1,0 +1,1 @@
+let{MAKEFUN_INPUT_DIR:a='/input',MAKEFUN_OUTPUT_DIR:o='/output'}=process.env,f=require('fs'),i=f.readdirSync(a)+'',s=f.readFileSync(a+'/'+i)+'';f.writeFileSync(o+'/'+i.replace(/in$/,'out'),s.replace(/.*\n/,'').replace(/(.)\1*/g,(m,c)=>m.length+c))
