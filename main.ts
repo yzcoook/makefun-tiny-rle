@@ -6,6 +6,7 @@ const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 const name = String(fs.readdirSync(inputDir));
 const raw = String(fs.readFileSync(inputDir + '/' + name));
 const payload = raw.slice(raw.indexOf('\n') + 1);
+if (!name) throw new Error('no input file found');
 let encoded = '';
 for (let i = 0; i < payload.length;) {
   let j = i + 1;
